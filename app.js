@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = 'shunfeng-ledger-v1';
   const INSTALL_DISMISSED_KEY = 'shunfeng-install-tip-dismissed';
-  const APP_VERSION = '1.0.5';
+  const APP_VERSION = '1.0.6';
   const DEFAULT_PLATFORMS = [
     { id: 'dida', name: '嘀嗒出行', short: '嘀', color: '#e85d46', icon: 'assets/platforms/dida.png', builtIn: true },
     { id: 'hello', name: '哈啰', short: '哈', color: '#1b72e8', icon: 'assets/platforms/hello.png', builtIn: true },
@@ -805,7 +805,7 @@
     const decrease = $('[data-count-step="-1"]', stepper);
     const increase = $('[data-count-step="1"]', stepper);
     const value = Number(input.value);
-    decrease.disabled = input.disabled || !Number.isInteger(value) || value <= 1;
+    decrease.disabled = input.disabled || !Number.isInteger(value) || value < 1;
     increase.disabled = input.disabled;
     stepper.classList.toggle('is-disabled', input.disabled);
   }
@@ -814,8 +814,8 @@
     if (input.disabled) return;
     const current = Number(input.value);
     if (step < 0) {
-      if (!Number.isInteger(current) || current <= 1) return;
-      input.value = String(current - 1);
+      if (!Number.isInteger(current) || current < 1) return;
+      input.value = current === 1 ? '' : String(current - 1);
     } else {
       input.value = String(Number.isInteger(current) && current >= 1 ? current + 1 : 1);
     }
